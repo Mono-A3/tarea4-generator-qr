@@ -1,0 +1,21 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Dependencias
+node_modules/
+
+# Archivos de registro
+*.log
+
+# Temporales
+*.tmp
+*.bak
+*.swp
+
+# Capturas temporales (las definitivas sí se versionan)
+docs/CAPTURAS/*.tmp.png
