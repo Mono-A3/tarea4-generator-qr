@@ -13,6 +13,8 @@
     <!-- Librería de QR -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <!-- Mi código -->
+    <script defer src="./js/validacion.js"></script>
+    <script defer src="./js/historial.js"></script>
     <script defer src="./app.js"></script>
     <link rel="stylesheet" href="./styles.css" />
     <title>Generador de Código QR</title>
@@ -21,14 +23,57 @@
     <h1>Generador de código QR</h1>
 
     <div class="container">
-      <form action="" id="form" class="form">
-        <input type="text" id="link" placeholder="Escribe tu enlace" />
+      <form action="" id="form" class="form" novalidate>
+        <div class="field">
+          <label for="tipo">Tipo de contenido</label>
+          <select id="tipo">
+            <option value="url">Enlace (URL)</option>
+            <option value="texto">Texto libre</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="tamano">Tamaño</label>
+            <select id="tamano">
+              <option value="200">200 × 200</option>
+              <option value="300" selected>300 × 300</option>
+              <option value="400">400 × 400</option>
+            </select>
+          </div>
+
+          <div class="field color-field">
+            <label for="color">Color</label>
+            <input type="color" id="color" value="#000000" />
+          </div>
+        </div>
+
+        <input
+          type="text"
+          id="link"
+          placeholder="Escribe tu enlace"
+          aria-describedby="error"
+        />
+        <p id="error" class="error" role="alert" aria-live="polite"></p>
 
         <button class="btn">Generar QR</button>
       </form>
 
       <div id="containerQR" class="containerQR"></div>
       <button class="btn2" id="btnDownload" style="display: none">Descargar</button>
+
+      <section class="history" aria-labelledby="history-title">
+        <div class="history-head">
+          <h2 id="history-title">Historial reciente</h2>
+          <button type="button" class="btn-link" id="btnClearHistory">
+            Limpiar
+          </button>
+        </div>
+        <ul id="historial" class="history-list"></ul>
+        <p id="historyEmpty" class="history-empty">
+          Aún no has generado códigos QR.
+        </p>
+      </section>
     </div>
   </body>
 </html>

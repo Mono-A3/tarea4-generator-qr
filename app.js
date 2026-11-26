@@ -2,38 +2,162 @@ const containerQR = document.getElementById('containerQR');
 const form = document.getElementById('form');
 const btnDownload = document.getElementById('btnDownload');
 const inputLink = document.getElementById('link');
+const selectTipo = document.getElementById('tipo');
+const selectTamano = document.getElementById('tamano');
+const inputColor = document.getElementById('color');
+const errorBox = document.getElementById('error');
+const historyList = document.getElementById('historial');
+const historyEmpty = document.getElementById('historyEmpty');
+const btnClearHistory = document.getElementById('btnClearHistory');
+
+let ultimoQR = null;
+
+function mostrarError(mensaje) {
+  errorBox.textContent = mensaje;
+  inputLink.focus();
+  btnDownload.style.display = 'none';
+}
+
+function generarQR(valor, tamano, color) {
+  containerQR.innerHTML = '';
+
+  new QRCode(containerQR, {
+    text: valor,
+    width: tamano,
+    height: tamano,
+    colorDark: color,
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  ultimoQR = { valor, tamano, color };
+  btnDownload.style.display = 'block';
+}
+
+function textoCorto(valor) {
+  return valor.length > 48 ? valor.slice(0, 47) + '…' : valor;
+}
+
+function fechaCorta(fecha) {
+  const date = new Date(fecha);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+  return date.toLocaleString('es-CO', {
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
+function renderHistorial() {
+  const items = HistorialQR.obtener();
+  historyList.innerHTML = '';
+  historyEmpty.hidden = items.length > 0;
+
+  items.forEach((item) => {
+    const li = document.createElement('li');
+    li.className = 'history-item';
+
+    const info = document.createElement('div');
+    info.className = 'history-info';
+
+    const value = document.createElement('span');
+    value.className = 'history-value';
+    value.textContent = textoCorto(item.valor);
+
+    const date = document.createElement('small');
+    date.className = 'history-date';
+    date.textContent = fechaCorta(item.fecha);
+
+    info.appendChild(value);
+    info.appendChild(date);
+
+    const actions = document.createElement('div');
+    actions.className = 'history-actions';
+
+    const use = document.createElement('button');
+    use.type = 'button';
+    use.className = 'btn-mini';
+    use.textContent = 'Usar';
+    use.addEventListener('click', () => {
+      selectTipo.value = item.tipo;
+      inputLink.value = item.valor;
+      inputLink.placeholder =
+        item.tipo === 'texto' ? 'Escribe el texto' : 'Escribe tu enlace';
+      errorBox.textContent = '';
+      generarQR(item.valor, Number(selectTamano.value), inputColor.value);
+      containerQR.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn-mini btn-mini-danger';
+    remove.textContent = 'Eliminar';
+    remove.addEventListener('click', () => {
+      HistorialQR.eliminar(item.valor, item.tipo);
+      renderHistorial();
+    });
+
+    actions.appendChild(use);
+    actions.appendChild(remove);
+
+    li.appendChild(info);
+    li.appendChild(actions);
+    historyList.appendChild(li);
+  });
+}
+
+selectTipo.addEventListener('change', () => {
+  inputLink.placeholder =
+    selectTipo.value === 'texto' ? 'Escribe el texto' : 'Escribe tu enlace';
+  inputLink.value = '';
+  errorBox.textContent = '';
+});
+
+selectTamano.addEventListener('change', () => {
+  if (ultimoQR) {
+    generarQR(ultimoQR.valor, Number(selectTamano.value), inputColor.value);
+  }
+});
+
+inputColor.addEventListener('change', () => {
+  if (ultimoQR) {
+    generarQR(ultimoQR.valor, Number(selectTamano.value), inputColor.value);
+  }
+});
+
+btnClearHistory.addEventListener('click', () => {
+  HistorialQR.limpiar();
+  renderHistorial();
+});
 
 // Verificar si la librería QRCode está cargada
 if (typeof QRCode === 'undefined') {
-  console.error('La librería QRCode no está cargada correctamente.');
+  mostrarError('No se pudo cargar la librería de QR. Revisa tu conexión.');
 } else {
-  const QR = new QRCode(containerQR);
-
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const linkValue = inputLink.value; // Elimina espacios en blanco
+    const resultado = ValidacionQR.validar(inputLink.value, selectTipo.value);
 
-    if (!linkValue) {
-      alert('Por favor, ingresa un enlace válido.');
-      return; // Detener la ejecución si el input está vacío
+    if (!resultado.ok) {
+      mostrarError(resultado.mensaje);
+      return;
     }
 
-    // Generar el código QR
-    QR.makeCode(linkValue);
-
-    // Mostrar el botón de descarga después de generar el código QR
-    btnDownload.style.display = 'block';
+    errorBox.textContent = '';
+    generarQR(resultado.valor, Number(selectTamano.value), inputColor.value);
+    HistorialQR.agregar(resultado.valor, resultado.tipo);
+    renderHistorial();
   });
 
   btnDownload.addEventListener('click', () => {
     const canvas = containerQR.querySelector('canvas');
     if (canvas) {
       try {
-        // Convertir el canvas en una imagen PNG
         const image = canvas.toDataURL('image/png');
-
-        // Crear un enlace temporal para descargar la imagen
         const link = document.createElement('a');
         link.href = image;
         link.download = 'qr-code.png';
@@ -42,10 +166,12 @@ if (typeof QRCode === 'undefined') {
         document.body.removeChild(link);
       } catch (error) {
         console.error('Error al descargar la imagen:', error);
-        alert('Ocurrió un error al descargar la imagen. Por favor, intenta nuevamente.');
+        mostrarError('Ocurrió un error al descargar la imagen. Intenta nuevamente.');
       }
     } else {
-      alert('No se ha generado ningún código QR aún.');
+      mostrarError('No se ha generado ningún código QR aún.');
     }
   });
+
+  renderHistorial();
 }
