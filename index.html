@@ -13,6 +13,7 @@
     <!-- Librería de QR -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <!-- Mi código -->
+    <script defer src="./js/validacion.js"></script>
     <script defer src="./app.js"></script>
     <link rel="stylesheet" href="./styles.css" />
     <title>Generador de Código QR</title>
@@ -21,8 +22,14 @@
     <h1>Generador de código QR</h1>
 
     <div class="container">
-      <form action="" id="form" class="form">
-        <input type="text" id="link" placeholder="Escribe tu enlace" />
+      <form action="" id="form" class="form" novalidate>
+        <input
+          type="text"
+          id="link"
+          placeholder="Escribe tu enlace"
+          aria-describedby="error"
+        />
+        <p id="error" class="error" role="alert" aria-live="polite"></p>
 
         <button class="btn">Generar QR</button>
       </form>
