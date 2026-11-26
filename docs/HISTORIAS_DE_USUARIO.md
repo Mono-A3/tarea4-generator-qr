@@ -17,6 +17,8 @@ Este documento reúne las cinco historias de usuario que se implementaron en el 
 
 **Rama.** `feature/HU-01-validar-url`
 
+**Commit.** `2c2282b`
+
 **Archivos.** `js/validacion.js`, `index.html`, `app.js`, `styles.css`
 
 ## HU-02. Generar QR a partir de texto libre
@@ -34,6 +36,8 @@ Este documento reúne las cinco historias de usuario que se implementaron en el 
 
 **Rama.** `feature/HU-02-texto-libre`
 
+**Commit.** `a67afc3`
+
 **Archivos.** `index.html`, `app.js`, `js/validacion.js`
 
 ## HU-03. Elegir tamaño y color del QR
@@ -50,6 +54,8 @@ Este documento reúne las cinco historias de usuario que se implementaron en el 
 **Categoría SWEBOK.** Perfectiva.
 
 **Rama.** `feature/HU-03-tamano-color`
+
+**Commit.** `df31b74`
 
 **Archivos.** `index.html`, `app.js`, `styles.css`
 
@@ -69,6 +75,8 @@ Este documento reúne las cinco historias de usuario que se implementaron en el 
 
 **Rama.** `feature/HU-04-historial`
 
+**Commit.** `8c00207`
+
 **Archivos.** `js/historial.js`, `index.html`, `app.js`, `styles.css`
 
 ## HU-05. Página de pruebas de validación e historial
@@ -85,5 +93,7 @@ Este documento reúne las cinco historias de usuario que se implementaron en el 
 **Categoría SWEBOK.** Preventiva.
 
 **Rama.** `feature/HU-05-pruebas`
+
+**Commit.** `95cd33b`
 
 **Archivos.** `tests/test.html`, `tests/test.js`, `README.md`
