@@ -134,6 +134,90 @@ h1 {
   min-height: 200px;
 }
 
+.history {
+  margin-top: 30px;
+  background: #fff;
+  border-radius: 5px;
+  box-shadow: rgba(100, 100, 100, 0.2) 0px 7px 29px 0px;
+  padding: 20px;
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.history-head h2 {
+  font-size: 18px;
+}
+
+.btn-link {
+  border: none;
+  background: transparent;
+  color: #3e14b2;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.history-list {
+  list-style: none;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #eee;
+}
+
+.history-info {
+  min-width: 0;
+}
+
+.history-value {
+  display: block;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-date {
+  color: #777;
+  font-size: 12px;
+}
+
+.history-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-mini {
+  border: none;
+  background: #3e14b2;
+  color: #fff;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-mini-danger {
+  background: #b91c1c;
+}
+
+.history-empty {
+  color: #777;
+  font-size: 14px;
+}
+
 @media (max-width: 480px) {
   .row {
     flex-direction: column;
@@ -141,5 +225,10 @@ h1 {
 
   .row .color-field {
     flex: 1;
+  }
+
+  .history-item {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

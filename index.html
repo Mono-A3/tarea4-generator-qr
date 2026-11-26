@@ -14,6 +14,7 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <!-- Mi código -->
     <script defer src="./js/validacion.js"></script>
+    <script defer src="./js/historial.js"></script>
     <script defer src="./app.js"></script>
     <link rel="stylesheet" href="./styles.css" />
     <title>Generador de Código QR</title>
@@ -60,6 +61,19 @@
 
       <div id="containerQR" class="containerQR"></div>
       <button class="btn2" id="btnDownload" style="display: none">Descargar</button>
+
+      <section class="history" aria-labelledby="history-title">
+        <div class="history-head">
+          <h2 id="history-title">Historial reciente</h2>
+          <button type="button" class="btn-link" id="btnClearHistory">
+            Limpiar
+          </button>
+        </div>
+        <ul id="historial" class="history-list"></ul>
+        <p id="historyEmpty" class="history-empty">
+          Aún no has generado códigos QR.
+        </p>
+      </section>
     </div>
   </body>
 </html>
