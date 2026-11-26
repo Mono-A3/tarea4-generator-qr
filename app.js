@@ -2,27 +2,32 @@ const containerQR = document.getElementById('containerQR');
 const form = document.getElementById('form');
 const btnDownload = document.getElementById('btnDownload');
 const inputLink = document.getElementById('link');
+const errorBox = document.getElementById('error');
+
+function mostrarError(mensaje) {
+  errorBox.textContent = mensaje;
+  inputLink.focus();
+  btnDownload.style.display = 'none';
+}
 
 // Verificar si la librería QRCode está cargada
 if (typeof QRCode === 'undefined') {
-  console.error('La librería QRCode no está cargada correctamente.');
+  mostrarError('No se pudo cargar la librería de QR. Revisa tu conexión.');
 } else {
   const QR = new QRCode(containerQR);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const linkValue = inputLink.value; // Elimina espacios en blanco
+    const resultado = ValidacionQR.validar(inputLink.value, 'url');
 
-    if (!linkValue) {
-      alert('Por favor, ingresa un enlace válido.');
-      return; // Detener la ejecución si el input está vacío
+    if (!resultado.ok) {
+      mostrarError(resultado.mensaje);
+      return;
     }
 
-    // Generar el código QR
-    QR.makeCode(linkValue);
-
-    // Mostrar el botón de descarga después de generar el código QR
+    errorBox.textContent = '';
+    QR.makeCode(resultado.valor);
     btnDownload.style.display = 'block';
   });
 
@@ -30,10 +35,7 @@ if (typeof QRCode === 'undefined') {
     const canvas = containerQR.querySelector('canvas');
     if (canvas) {
       try {
-        // Convertir el canvas en una imagen PNG
         const image = canvas.toDataURL('image/png');
-
-        // Crear un enlace temporal para descargar la imagen
         const link = document.createElement('a');
         link.href = image;
         link.download = 'qr-code.png';
@@ -42,10 +44,10 @@ if (typeof QRCode === 'undefined') {
         document.body.removeChild(link);
       } catch (error) {
         console.error('Error al descargar la imagen:', error);
-        alert('Ocurrió un error al descargar la imagen. Por favor, intenta nuevamente.');
+        mostrarError('Ocurrió un error al descargar la imagen. Intenta nuevamente.');
       }
     } else {
-      alert('No se ha generado ningún código QR aún.');
+      mostrarError('No se ha generado ningún código QR aún.');
     }
   });
 }
