@@ -20,6 +20,29 @@ h1 {
   margin: 88px auto;
 }
 
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.form select {
+  padding: 14px;
+  border: none;
+  background: #fff;
+  width: 100%;
+  border-radius: 5px;
+  box-shadow: rgba(100, 100, 100, 0.2) 0px 7px 29px 0px;
+  font-size: 16px;
+  font-family: 'Open Sans', sans-serif;
+}
+
 .form input[type='text'] {
   padding: 20px;
   border: none;
@@ -32,7 +55,8 @@ h1 {
   font-family: 'Open Sans', sans-serif;
 }
 
-.form input[type='text']:focus {
+.form input[type='text']:focus,
+.form select:focus {
   outline: 2px solid #3e14b2;
   outline-offset: 2px;
 }

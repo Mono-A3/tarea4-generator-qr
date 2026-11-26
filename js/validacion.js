@@ -31,6 +31,13 @@
       };
     }
 
+    if (tipo === 'texto' && limpio.length > 500) {
+      return {
+        ok: false,
+        mensaje: 'El texto no puede superar los 500 caracteres.'
+      };
+    }
+
     return {
       ok: true,
       valor: limpio,

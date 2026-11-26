@@ -2,6 +2,7 @@ const containerQR = document.getElementById('containerQR');
 const form = document.getElementById('form');
 const btnDownload = document.getElementById('btnDownload');
 const inputLink = document.getElementById('link');
+const selectTipo = document.getElementById('tipo');
 const errorBox = document.getElementById('error');
 
 function mostrarError(mensaje) {
@@ -9,6 +10,13 @@ function mostrarError(mensaje) {
   inputLink.focus();
   btnDownload.style.display = 'none';
 }
+
+selectTipo.addEventListener('change', () => {
+  inputLink.placeholder =
+    selectTipo.value === 'texto' ? 'Escribe el texto' : 'Escribe tu enlace';
+  inputLink.value = '';
+  errorBox.textContent = '';
+});
 
 // Verificar si la librería QRCode está cargada
 if (typeof QRCode === 'undefined') {
@@ -19,7 +27,7 @@ if (typeof QRCode === 'undefined') {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const resultado = ValidacionQR.validar(inputLink.value, 'url');
+    const resultado = ValidacionQR.validar(inputLink.value, selectTipo.value);
 
     if (!resultado.ok) {
       mostrarError(resultado.mensaje);
