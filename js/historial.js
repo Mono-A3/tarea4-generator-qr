@@ -3,19 +3,25 @@
 
   const CLAVE = 'generator_qr_historial_v1';
   const LIMITE = 5;
+  const memoria = [];
 
   function obtener() {
     try {
       const datos = JSON.parse(global.localStorage.getItem(CLAVE) || '[]');
       return Array.isArray(datos) ? datos.slice(0, LIMITE) : [];
     } catch (error) {
-      return [];
+      return memoria.slice(0, LIMITE);
     }
   }
 
   function guardar(items) {
+    const nuevos = items.slice(0, LIMITE);
+
+    memoria.length = 0;
+    memoria.push.apply(memoria, nuevos);
+
     try {
-      global.localStorage.setItem(CLAVE, JSON.stringify(items.slice(0, LIMITE)));
+      global.localStorage.setItem(CLAVE, JSON.stringify(nuevos));
       return true;
     } catch (error) {
       return false;
