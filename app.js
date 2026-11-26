@@ -3,12 +3,32 @@ const form = document.getElementById('form');
 const btnDownload = document.getElementById('btnDownload');
 const inputLink = document.getElementById('link');
 const selectTipo = document.getElementById('tipo');
+const selectTamano = document.getElementById('tamano');
+const inputColor = document.getElementById('color');
 const errorBox = document.getElementById('error');
+
+let ultimoQR = null;
 
 function mostrarError(mensaje) {
   errorBox.textContent = mensaje;
   inputLink.focus();
   btnDownload.style.display = 'none';
+}
+
+function generarQR(valor, tamano, color) {
+  containerQR.innerHTML = '';
+
+  new QRCode(containerQR, {
+    text: valor,
+    width: tamano,
+    height: tamano,
+    colorDark: color,
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  ultimoQR = { valor, tamano, color };
+  btnDownload.style.display = 'block';
 }
 
 selectTipo.addEventListener('change', () => {
@@ -18,12 +38,22 @@ selectTipo.addEventListener('change', () => {
   errorBox.textContent = '';
 });
 
+selectTamano.addEventListener('change', () => {
+  if (ultimoQR) {
+    generarQR(ultimoQR.valor, Number(selectTamano.value), inputColor.value);
+  }
+});
+
+inputColor.addEventListener('change', () => {
+  if (ultimoQR) {
+    generarQR(ultimoQR.valor, Number(selectTamano.value), inputColor.value);
+  }
+});
+
 // Verificar si la librería QRCode está cargada
 if (typeof QRCode === 'undefined') {
   mostrarError('No se pudo cargar la librería de QR. Revisa tu conexión.');
 } else {
-  const QR = new QRCode(containerQR);
-
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -35,8 +65,7 @@ if (typeof QRCode === 'undefined') {
     }
 
     errorBox.textContent = '';
-    QR.makeCode(resultado.valor);
-    btnDownload.style.display = 'block';
+    generarQR(resultado.valor, Number(selectTamano.value), inputColor.value);
   });
 
   btnDownload.addEventListener('click', () => {

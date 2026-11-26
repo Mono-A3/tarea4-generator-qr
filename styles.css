@@ -32,6 +32,19 @@ h1 {
   color: #333;
 }
 
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.row .field {
+  flex: 1;
+}
+
+.row .color-field {
+  flex: 0 0 90px;
+}
+
 .form select {
   padding: 14px;
   border: none;
@@ -41,6 +54,17 @@ h1 {
   box-shadow: rgba(100, 100, 100, 0.2) 0px 7px 29px 0px;
   font-size: 16px;
   font-family: 'Open Sans', sans-serif;
+}
+
+.form input[type='color'] {
+  width: 100%;
+  height: 48px;
+  padding: 4px;
+  border: none;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: rgba(100, 100, 100, 0.2) 0px 7px 29px 0px;
+  cursor: pointer;
 }
 
 .form input[type='text'] {
@@ -56,7 +80,8 @@ h1 {
 }
 
 .form input[type='text']:focus,
-.form select:focus {
+.form select:focus,
+.form input[type='color']:focus {
   outline: 2px solid #3e14b2;
   outline-offset: 2px;
 }
@@ -107,4 +132,14 @@ h1 {
   padding: 40px 0;
   width: 100%;
   min-height: 200px;
+}
+
+@media (max-width: 480px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .row .color-field {
+    flex: 1;
+  }
 }
